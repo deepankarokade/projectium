@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECTIUM — The Black Pearl Edition</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Pirata+One&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a843;
+            --gold-light: #f4e4ba;
+            --gold-dark: #8b6914;
+            --ocean-blue: #1a5276;
+            --ocean-light: #2e86c1;
+            --blood-red: #8b1a1a;
+            --blood-light: #c0392b;
+            --wood: #5c3317;
+            --bg: #060d18;
+            --border: rgba(212, 168, 67, 0.12);
+            --text: #f4e4ba;
+            --text-dim: #c4ab7a;
+            --text-muted: #8a7b5e;
+            --grad-gold: linear-gradient(135deg, #d4a843, #f4e4ba, #d4a843);
+            --grad-ocean: linear-gradient(135deg, #1a5276, #2e86c1);
+            --grad-blood: linear-gradient(135deg, #8b1a1a, #c0392b);
+            --grad-treasure: linear-gradient(135deg, #d4a843, #8b6914);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-pirate: 'Pirata One', cursive;
+            --font-display: 'Cinzel Decorative', cursive;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --section-gap: 6rem;
+            --card-radius: 20px;
+            --card-padding: 2.2rem 1.8rem;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--bg);
+            font-size: 16px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--grad-treasure);
+            border-radius: 4px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        /* ═══ BACKGROUND ═══ */
+        .ocean-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ocean-bg .deep {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 120%, rgba(26, 82, 118, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 0%, rgba(139, 26, 26, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(26, 82, 118, 0.08) 0%, transparent 50%);
+        }
+
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .pirate-ship-bg {
+            position: fixed;
+            bottom: -60px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            opacity: 0.03;
+            z-index: 0;
+            pointer-events: none;
+            animation: shipRock 6s ease-in-out infinite;
+        }
+
+        @keyframes shipRock {
+
+            0%,
+            100% {
+                transform: rotate(-2deg) translateY(0)
+            }
+
+            50% {
+                transform: rotate(2deg) translateY(-15px)
+            }
+        }
+
+        .floating-compass {
+            position: fixed;
+            top: 50%;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            opacity: 0.025;
+            z-index: 0;
+            pointer-events: none;
+            animation: compassSpin 30s linear infinite;
+        }
+
+        @keyframes compassSpin {
+            0% {
+                transform: rotate(0)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        .scroll-ship {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .ocean-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            pointer-events: none;
+            height: 120px;
+        }
+
+        .ocean-waves svg {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+        }
+
+        .wave-1 {
+            animation: waveSlide 7s linear infinite;
+            opacity: 0.15;
+        }
+
+        .wave-2 {
+            animation: waveSlide 11s linear infinite reverse;
+            opacity: 0.08;
+        }
+
+        .wave-3 {
+            animation: waveSlide 9s linear infinite;
+            opacity: 0.05;
+        }
+
+        @keyframes waveSlide {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ═══ NAVBAR ═══ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(6, 13, 24, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(6, 13, 24, 0.96);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            gap: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links li a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-family: var(--font-heading);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links li a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links li a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-links li a.active-link {
+            color: var(--gold);
+        }
+
+        .nav-links li a.active-link::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-dot {
+            color: var(--gold);
+            opacity: 0.2;
+            font-size: 0.35rem;
+            padding: 0 0.2rem;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+            padding-top: 6rem;
+            z-index: 2;
+        }
+
+        .hero-fog {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 70%, rgba(26, 82, 118, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(212, 168, 67, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(6, 13, 24, 0.9) 0%, transparent 40%);
+            z-index: 1;
+        }
+
+        .hero-ship-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            opacity: 0.06;
+            width: 800px;
+            animation: heroShipFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes heroShipFloat {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0) rotate(0)
+            }
+
+            25% {
+                transform: translateX(-50%) translateY(-8px) rotate(.5deg)
+            }
+
+            75% {
+                transform: translateX(-50%) translateY(-4px) rotate(-.5deg)
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.6rem;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: rgba(212, 168, 67, 0.06);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 1.8rem;
+            font-family: var(--font-heading);
+            animation: fadeInDown 1s ease;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .hero-emblem {
+            margin-bottom: 1.2rem;
+            animation: fadeInUp 1s ease .1s both;
+        }
+
+        .hero-emblem svg {
+            width: 100px;
+            height: 100px;
+            filter: drop-shadow(0 0 30px rgba(212, 168, 67, .3));
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: .5rem;
+            animation: fadeInUp 1s ease .2s both;
+        }
+
+        .hero-title .line1 {
+            display: block;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title .line2 {
+            display: block;
+            font-family: var(--font-pirate);
+            font-size: .38em;
+            -webkit-text-fill-color: var(--text-dim);
+            letter-spacing: 4px;
+            margin-top: .6rem;
+        }
+
+        .hero-quote {
+            font-family: var(--font-pirate);
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            animation: fadeInUp 1s ease .4s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-dim);
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease .5s both;
+            font-family: var(--font-heading);
+            line-height: 1.9;
+        }
+
+        .hero-subtitle strong {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease .6s both;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 85px;
+            background: rgba(212, 168, 67, .04);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: .9rem 1rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--grad-gold);
+            border-radius: 16px 16px 0 0;
+            opacity: .4;
+        }
+
+        .countdown-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: .65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            margin-top: .15rem;
+        }
+
+        .countdown-sep {
+            font-family: var(--font-pirate);
+            font-size: 2rem;
+            color: var(--gold);
+            opacity: .3;
+            align-self: center;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease .7s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--grad-treasure);
+            color: var(--bg);
+            box-shadow: 0 0 30px rgba(212, 168, 67, .25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 50px rgba(212, 168, 67, .5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 67, .06);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            animation: fadeInUp 1s ease .8s both;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .hero-stat-value span {
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: .75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: var(--font-heading);
+            margin-top: .15rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        .scroll-indicator span {
+            font-size: .7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: var(--font-heading);
+        }
+
+        .scroll-mouse {
+            width: 22px;
+            height: 36px;
+            border: 2px solid var(--text-muted);
+            border-radius: 11px;
+            position: relative;
+        }
+
+        .scroll-mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 7px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(14px)
+            }
+        }
+
+        /* ═══ SECTIONS COMMON ═══ */
+        section {
+            position: relative;
+            z-index: 2;
+            padding: var(--section-gap) 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: var(--font-pirate);
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: .8rem;
+            padding: .45rem 1.3rem;
+            border: 1px solid rgba(212, 168, 67, .15);
+            border-radius: 50px;
+            background: rgba(212, 168, 67, .04);
+        }
+
+        .section-tag svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: .7rem;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin: 0 auto;
+            font-family: var(--font-heading);
+            line-height: 1.7;
+        }
+
+        .rope-divider {
+            width: 100%;
+            height: 16px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            opacity: .12;
+        }
+
+        .rope-divider svg {
+            width: 100%;
+            height: 16px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all .8s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: .1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: .2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: .3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: .4s;
+        }
+
+        /* ═══ ABOUT ═══ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .about-text h3 span {
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            color: var(--text-dim);
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .9rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .85rem 1rem;
+            background: rgba(212, 168, 67, .04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .about-feature:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 67, .08);
+            transform: translateX(5px);
+        }
+
+        .about-feature svg {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .about-feature span {
+            font-size: .95rem;
+            font-weight: 500;
+            color: var(--text-dim);
+        }
+
+        .about-visual-card {
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--grad-gold);
+        }
+
+        .treasure-map-content {
+            padding: 2.2rem;
+            text-align: center;
+        }
+
+        .treasure-map-content svg {
+            width: 55px;
+            height: 55px;
+            margin-bottom: 1rem;
+        }
+
+        .treasure-map-content h4 {
+            font-family: var(--font-pirate);
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: .9rem;
+        }
+
+        .treasure-map-content p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .treasure-map-content .hl {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .domain-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .domain-badge {
+            padding: .3rem 1rem;
+            background: rgba(212, 168, 67, .1);
+            border: 1px solid rgba(212, 168, 67, .2);
+            border-radius: 50px;
+            font-size: .8rem;
+            color: var(--gold);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ═══ ROUNDS ═══ */
+        .rounds-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .round-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .round-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--grad-treasure);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .round-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 168, 67, .25);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, .35);
+        }
+
+        .round-card:hover::before {
+            opacity: 1;
+        }
+
+        .round-card.r2::before {
+            background: var(--grad-blood);
+        }
+
+        .round-icon {
+            margin-bottom: 1rem;
+        }
+
+        .round-icon svg {
+            width: 52px;
+            height: 52px;
+        }
+
+        .round-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: .3rem;
+        }
+
+        .round-type {
+            font-family: var(--font-heading);
+            font-size: .8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .round-card p {
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .round-list {
+            list-style: none;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: .55rem;
+        }
+
+        .round-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: .5rem;
+            font-size: .95rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .round-list li svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .round-fee {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 1.2rem;
+            padding: .45rem 1.1rem;
+            border-radius: 50px;
+            font-size: .88rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+        }
+
+        .round-fee.free {
+            color: #2ecc71;
+            background: rgba(46, 204, 113, .08);
+            border: 1px solid rgba(46, 204, 113, .2);
+        }
+
+        .round-fee.paid {
+            color: var(--gold);
+            background: rgba(212, 168, 67, .08);
+            border: 1px solid rgba(212, 168, 67, .2);
+        }
+
+        /* ═══ DOMAINS ═══ */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .domain-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 2.2rem 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .domain-card:nth-child(1)::before {
+            background: var(--grad-treasure);
+        }
+
+        .domain-card:nth-child(2)::before {
+            background: var(--grad-ocean);
+        }
+
+        .domain-card:nth-child(3)::before {
+            background: var(--grad-blood);
+        }
+
+        .domain-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 168, 67, .2);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, .35);
+        }
+
+        .domain-card:hover::before {
+            opacity: 1;
+        }
+
+        .domain-card-icon {
+            margin-bottom: 1rem;
+        }
+
+        .domain-card-icon svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .domain-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            margin-bottom: .5rem;
+        }
+
+        .domain-card p {
+            font-size: .98rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        .domain-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .domain-tag {
+            font-size: .75rem;
+            padding: .25rem .75rem;
+            border-radius: 50px;
+            background: rgba(212, 168, 67, .06);
+            color: var(--gold);
+            font-family: var(--font-mono);
+            border: 1px solid rgba(212, 168, 67, .12);
+        }
+
+        /* ═══ RULES ═══ */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .rule-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.6rem 1.4rem;
+            transition: var(--transition);
+        }
+
+        .rule-card:hover {
+            border-color: rgba(212, 168, 67, .2);
+            transform: translateY(-4px);
+        }
+
+        .rule-header {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-num {
+            font-family: var(--font-pirate);
+            font-size: 1.4rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(212, 168, 67, .08);
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .rule-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .rule-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .55rem;
+        }
+
+        .rule-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+            font-size: .95rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .rule-card li::before {
+            content: '⚓';
+            font-size: .7rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ═══ TIMELINE ═══ */
+        .timeline-wrapper {
+            position: relative;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), var(--ocean-blue), var(--blood-red), var(--gold));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+            padding-right: calc(50% + 35px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 35px);
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--gold);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 168, 67, .5);
+            transform: translateX(-50%) scale(1.3);
+        }
+
+        .timeline-content {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.3rem 1.5rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(212, 168, 67, .2);
+        }
+
+        .timeline-date {
+            font-family: var(--font-heading);
+            font-size: .8rem;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            margin-bottom: .3rem;
+            font-weight: 700;
+        }
+
+        .timeline-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+        .timeline-content p {
+            font-size: .92rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* ═══ PRIZES ═══ */
+        .prize-pool-banner {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .prize-pool-banner svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: .8rem;
+        }
+
+        .prize-pool-banner h3 {
+            font-family: var(--font-pirate);
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            letter-spacing: 4px;
+        }
+
+        .pool-amount {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            font-weight: 900;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pool-note {
+            font-size: .92rem;
+            color: var(--text-muted);
+            margin-top: .4rem;
+            font-family: var(--font-heading);
+        }
+
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .prize-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prize-card.featured {
+            border-color: rgba(212, 168, 67, .3);
+            background: rgba(212, 168, 67, .05);
+            transform: scale(1.04);
+        }
+
+        .prize-card.featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--grad-gold);
+        }
+
+        .prize-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, .35);
+        }
+
+        .prize-card.featured:hover {
+            transform: scale(1.04) translateY(-6px);
+        }
+
+        .prize-card-icon {
+            margin-bottom: 1rem;
+        }
+
+        .prize-card-icon svg {
+            width: 56px;
+            height: 56px;
+        }
+
+        .prize-position {
+            font-family: var(--font-pirate);
+            font-size: 1rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: .3rem;
+        }
+
+        .prize-rank {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .prize-card:nth-child(1) .prize-rank {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .prize-card:nth-child(2) .prize-rank {
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .prize-card:nth-child(3) .prize-rank {
+            background: linear-gradient(135deg, #cd7f32, #e8a850);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .prize-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .45rem;
+        }
+
+        .prize-perks li {
+            font-size: .92rem;
+            color: var(--text-dim);
+        }
+
+        .prize-perks li::before {
+            content: '☠ ';
+            color: var(--gold);
+            font-size: .7rem;
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .bonus-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.3rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .bonus-card:hover {
+            border-color: rgba(212, 168, 67, .2);
+            transform: translateY(-4px);
+        }
+
+        .bonus-card h4 {
+            font-family: var(--font-heading);
+            font-size: .95rem;
+            margin-bottom: .3rem;
+        }
+
+        .bonus-card p {
+            font-size: .82rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══ JUDGING ═══ */
+        .judging-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .criteria-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+        }
+
+        .criteria-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .5rem;
+        }
+
+        .criteria-header h4 {
+            font-family: var(--font-heading);
+            font-size: 1.02rem;
+            font-weight: 600;
+        }
+
+        .criteria-pct {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .criteria-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .criteria-fill {
+            height: 100%;
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .criteria-fill.f1 {
+            background: var(--grad-gold);
+        }
+
+        .criteria-fill.f2 {
+            background: var(--grad-ocean);
+        }
+
+        .criteria-fill.f3 {
+            background: var(--grad-blood);
+        }
+
+        .criteria-fill.f4 {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .criteria-fill.f5 {
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+        }
+
+        .judging-info {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 2.5rem;
+        }
+
+        .judging-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .judging-info p {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+            font-size: 1.02rem;
+        }
+
+        /* ═══ FAQ ═══ */
+        .faq-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: .85rem;
+            overflow: hidden;
+            transition: var(--transition);
+            background: rgba(212, 168, 67, .02);
+        }
+
+        .faq-item.active {
+            border-color: rgba(212, 168, 67, .25);
+            background: rgba(212, 168, 67, .04);
+        }
+
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-question h4 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            flex: 1;
+            padding-right: 1rem;
+        }
+
+        .faq-toggle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(212, 168, 67, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.2rem;
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        /* ═══ CONTACT ═══ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: rgba(212, 168, 67, .03);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 2.2rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            border-color: rgba(212, 168, 67, .2);
+            transform: translateY(-4px);
+        }
+
+        .contact-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: .4rem;
+        }
+
+        .contact-card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-card a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold-light);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: .9rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(212, 168, 67, .04);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+
+        .social-link:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 67, .08);
+            transform: translateY(-4px);
+        }
+
+        /* ═══ CTA ═══ */
+        .final-cta {
+            padding: 7rem 2rem;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(212, 168, 67, .06) 0%, transparent 65%);
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: .5rem;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .final-cta .quote {
+            font-family: var(--font-pirate);
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: .8rem;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 1.2rem;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: var(--font-heading);
+            line-height: 1.8;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            padding: 1.1rem 3rem;
+            background: var(--grad-treasure);
+            color: var(--bg);
+            font-size: 1.05rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-radius: 60px;
+            text-decoration: none;
+            transition: var(--transition);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 35px rgba(212, 168, 67, .25);
+            margin-top: .5rem;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 0 60px rgba(212, 168, 67, .5);
+        }
+
+        /* ═══ FOOTER ═══ */
+        footer {
+            position: relative;
+            z-index: 2;
+            padding: 2rem 2rem;
+            border-top: 1px solid var(--border);
+            background: rgba(6, 13, 24, .9);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-pirate);
+            font-size: 1.3rem;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .footer-links a {
+            font-size: .85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: var(--font-heading);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ═══ ANIMATIONS ═══ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ═══ FOCUS & ACCESSIBILITY ═══ */
+        a:focus-visible,
+        button:focus-visible,
+        .faq-question:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media(max-width:1024px) {
+            .domains-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bonus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .judging-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media(max-width:768px) {
+            :root {
+                --section-gap: 4.5rem;
+            }
+
+            html {
+                font-size: 15px;
+            }
+
+            .nav-inner {
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: rgba(6, 13, 24, .97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: .5rem;
+                transition: var(--transition);
+                padding: 2rem;
+                border-left: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-dot {
+                display: none;
+            }
+
+            .nav-links li a {
+                font-size: 1.05rem;
+                padding: .8rem 1.3rem;
+            }
+
+            .nav-links li a::after {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .domains-grid,
+            .rounds-grid,
+            .rules-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prizes-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .prize-card.featured {
+                transform: none;
+            }
+
+            .bonus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-line {
+                left: 16px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: row;
+                padding-right: 0;
+                padding-left: 50px;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 16px;
+            }
+
+            section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .pirate-ship-bg,
+            .floating-compass {
+                display: none;
+            }
+
+            .ocean-waves {
+                height: 50px;
+            }
+
+            .hero-ship-silhouette {
+                width: 350px;
+            }
+
+            .hero {
+                padding-top: 5rem;
+            }
+
+            .about-grid {
+                gap: 2rem;
+            }
+
+            .rounds-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media(max-width:480px) {
+            html {
+                font-size: 14px;
+            }
+
+            .countdown-sep {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .countdown-container {
+                gap: .6rem;
+            }
+
+            .countdown-item {
+                min-width: 70px;
+            }
+
+            .countdown-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ocean-bg">
+        <div class="deep"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+
+    <svg class="pirate-ship-bg" viewBox="0 0 512 512" fill="none">
+        <path
+            d="M256 40 L280 120 L320 100 L300 180 L360 160 L330 220 L400 200 L350 280 L420 300 L340 320 L380 380 L300 360 L320 420 L256 390 L192 420 L212 360 L132 380 L172 320 L92 300 L162 280 L112 200 L182 220 L152 160 L212 180 L192 100 L232 120 Z"
+            fill="rgba(212,168,67,.5)" />
+        <rect x="100" y="350" width="312" height="60" rx="30" fill="rgba(92,51,23,.6)" />
+        <line x1="256" y1="50" x2="256" y2="350" stroke="rgba(212,168,67,.3)" stroke-width="4" />
+    </svg>
+    <svg class="floating-compass" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="95" stroke="rgba(212,168,67,.4)" stroke-width="2" />
+        <circle cx="100" cy="100" r="80" stroke="rgba(212,168,67,.2)" stroke-width="1" />
+        <circle cx="100" cy="100" r="5" fill="rgba(212,168,67,.5)" />
+        <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(212,168,67,.2)" stroke-width="1" />
+        <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(212,168,67,.2)" stroke-width="1" />
+        <polygon points="100,15 108,90 100,85 92,90" fill="rgba(139,26,26,.6)" />
+        <polygon points="100,185 108,110 100,115 92,110" fill="rgba(212,168,67,.4)" />
+    </svg>
+    <svg class="scroll-ship" id="scrollShip" viewBox="0 0 120 100" width="70" height="60" fill="none">
+        <path d="M20 70 Q60 85 100 70 Q95 55 60 55 Q25 55 20 70Z" fill="rgba(92,51,23,.8)" stroke="rgba(212,168,67,.6)"
+            stroke-width="1" />
+        <line x1="60" y1="15" x2="60" y2="60" stroke="rgba(212,168,67,.7)" stroke-width="2" />
+        <path d="M62 18 Q85 35 62 55" fill="rgba(244,228,186,.6)" />
+        <path d="M58 22 Q38 38 58 52" fill="rgba(244,228,186,.4)" />
+        <rect x="62" y="10" width="18" height="12" fill="rgba(10,10,10,.8)" rx="1" />
+        <circle cx="71" cy="14" r="2" fill="rgba(244,228,186,.7)" />
+    </svg>
+
+    <div class="ocean-waves">
+        <svg class="wave-1" viewBox="0 0 2880 100" preserveAspectRatio="none">
+            <path
+                d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 C1680,100 1920,0 2160,50 C2400,100 2640,0 2880,50 L2880,100 L0,100 Z"
+                fill="rgba(26,82,118,.6)" />
+        </svg>
+        <svg class="wave-2" viewBox="0 0 2880 100" preserveAspectRatio="none">
+            <path d="M0,60 C360,10 720,90 1080,40 C1440,10 1800,80 2160,30 C2520,0 2700,70 2880,50 L2880,100 L0,100 Z"
+                fill="rgba(26,82,118,.4)" />
+        </svg>
+        <svg class="wave-3" viewBox="0 0 2880 100" preserveAspectRatio="none">
+            <path d="M0,70 C480,20 960,80 1440,50 C1920,20 2400,70 2880,40 L2880,100 L0,100 Z"
+                fill="rgba(6,13,24,.8)" />
+        </svg>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#about">About</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#rounds">Rounds</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#domains">Domains</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#rules">Code</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#timeline">Map</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#prizes">Treasure</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#faq">Parley</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="#contact">Signal</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+        <div class="hero-fog"></div>
+        <svg class="hero-ship-silhouette" viewBox="0 0 800 300" fill="none">
+            <path d="M100 250 Q400 280 700 250 Q680 220 400 210 Q120 220 100 250Z" fill="rgba(92,51,23,.5)" />
+            <line x1="400" y1="30" x2="400" y2="220" stroke="rgba(212,168,67,.3)" stroke-width="4" />
+            <line x1="250" y1="80" x2="250" y2="220" stroke="rgba(212,168,67,.2)" stroke-width="3" />
+            <line x1="550" y1="80" x2="550" y2="220" stroke="rgba(212,168,67,.2)" stroke-width="3" />
+            <path d="M402 35 Q520 100 402 200" fill="rgba(244,228,186,.15)" />
+            <path d="M398 45 Q280 110 398 195" fill="rgba(244,228,186,.1)" />
+            <path d="M252 85 Q330 130 252 200" fill="rgba(244,228,186,.08)" />
+            <path d="M548 85 Q470 130 548 200" fill="rgba(244,228,186,.08)" />
+            <rect x="385" y="20" width="30" height="20" rx="2" fill="rgba(10,10,10,.4)" />
+            <circle cx="400" cy="27" r="4" fill="rgba(244,228,186,.3)" />
+        </svg>
+
+        <div class="hero-content">
+            <div class="hero-badge"><span class="dot"></span> Registrations Open — 28 Feb to 17 Mar</div>
+
+            <div class="hero-emblem">
+                <svg viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="42" r="22" fill="none" stroke="rgba(212,168,67,.8)" stroke-width="2" />
+                    <circle cx="52" cy="38" r="4" fill="rgba(212,168,67,.6)" />
+                    <circle cx="68" cy="38" r="4" fill="rgba(212,168,67,.6)" />
+                    <path d="M52 50 Q60 56 68 50" stroke="rgba(212,168,67,.5)" stroke-width="1.5" fill="none" />
+                    <line x1="15" y1="90" x2="105" y2="20" stroke="rgba(212,168,67,.5)" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <line x1="105" y1="90" x2="15" y2="20" stroke="rgba(212,168,67,.5)" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <circle cx="15" cy="90" r="4" fill="rgba(139,26,26,.6)" />
+                    <circle cx="105" cy="90" r="4" fill="rgba(139,26,26,.6)" />
+                    <circle cx="15" cy="20" r="4" fill="rgba(139,26,26,.6)" />
+                    <circle cx="105" cy="20" r="4" fill="rgba(139,26,26,.6)" />
+                    <line x1="35" y1="70" x2="85" y2="95" stroke="rgba(244,228,186,.4)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <line x1="85" y1="70" x2="35" y2="95" stroke="rgba(244,228,186,.4)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <circle cx="35" cy="70" r="3" fill="rgba(244,228,186,.3)" />
+                    <circle cx="85" cy="70" r="3" fill="rgba(244,228,186,.3)" />
+                    <circle cx="35" cy="95" r="3" fill="rgba(244,228,186,.3)" />
+                    <circle cx="85" cy="95" r="3" fill="rgba(244,228,186,.3)" />
+                </svg>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="line1">PROJECTIUM</span>
+                <span class="line2">~ The Black Pearl Edition ~</span>
+            </h1>
+
+            <p class="hero-quote">"Not all treasure is silver and gold, mate." — Captain Jack Sparrow</p>
+
+            <p class="hero-subtitle"><strong>Build. Present. Conquer.</strong> A two-round project competition across
+                Hardware, Software & IoT. Survive the first tide, sail to the grand finale for the <strong>₹50,000
+                    treasure.</strong></p>
+
+            <div class="countdown-container">
+                <div class="countdown-item"><span class="countdown-value" id="days">00</span><span
+                        class="countdown-label">Days</span></div>
+                <span class="countdown-sep">⚓</span>
+                <div class="countdown-item"><span class="countdown-value" id="hours">00</span><span
+                        class="countdown-label">Hours</span></div>
+                <span class="countdown-sep">⚓</span>
+                <div class="countdown-item"><span class="countdown-value" id="minutes">00</span><span
+                        class="countdown-label">Minutes</span></div>
+                <span class="countdown-sep">⚓</span>
+                <div class="countdown-item"><span class="countdown-value" id="seconds">00</span><span
+                        class="countdown-label">Seconds</span></div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">⚓ Register Now — Free</a>
+                <a href="#about" class="btn btn-secondary">Explore the Map ↓</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value"><span>₹50K</span></div>
+                    <div class="hero-stat-label">Prize Pool</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value"><span>2 Rounds</span></div>
+                    <div class="hero-stat-label">To Glory</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value"><span>All Domains</span></div>
+                    <div class="hero-stat-label">HW · SW · IoT</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-mouse"></div><span>Set Sail</span>
+        </div>
+    </section>
+
+    <div class="rope-divider">
+        <svg viewBox="0 0 1200 16" preserveAspectRatio="none">
+            <path
+                d="M0,8 Q40,0 80,8 Q120,16 160,8 Q200,0 240,8 Q280,16 320,8 Q360,0 400,8 Q440,16 480,8 Q520,0 560,8 Q600,16 640,8 Q680,0 720,8 Q760,16 800,8 Q840,0 880,8 Q920,16 960,8 Q1000,0 1040,8 Q1080,16 1120,8 Q1160,0 1200,8"
+                stroke="rgba(212,168,67,.5)" stroke-width="2" fill="none" />
+        </svg>
+    </div>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="12,2 15,10 12,8 9,10" />
+                    </svg>The Voyage
+                </span>
+                <h2 class="section-title">What is Projectium?</h2>
+                <p class="section-subtitle">A pirate-themed project competition where innovation meets adventure</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>Chart Your <span>Course</span></h3>
+                    <p>PROJECTIUM — The Black Pearl Edition is a two-round project competition themed around Pirates of
+                        the Caribbean. Build hardware, software, or IoT — and sail toward glory.</p>
+                    <p><strong>Round 1</strong> is a free online submission of your PPT and video. Shortlisted crews
+                        advance to <strong>Round 2</strong> — an on-site offline presentation. Full prototypes expected,
+                        but half-built ones showing potential are also admired.</p>
+                    <div class="about-features">
+                        <div class="about-feature reveal reveal-delay-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(212,168,67,.7)" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg><span>Open to all teams</span>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-2">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(212,168,67,.7)" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <path d="M8 21h8" />
+                                <path d="M12 17v4" />
+                            </svg><span>Hardware · Software · IoT</span>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-3">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(212,168,67,.7)" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17" />
+                                <rect x="1" y="5" width="15" height="14" rx="2" />
+                            </svg><span>PPT + Video Submission</span>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(212,168,67,.7)" stroke-width="2">
+                                <circle cx="12" cy="8" r="7" />
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                            </svg><span>₹50,000 Prize Pool</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal reveal-delay-2">
+                    <div class="about-visual-card">
+                        <div class="treasure-map-content">
+                            <svg viewBox="0 0 60 60" fill="none">
+                                <rect x="5" y="5" width="50" height="50" rx="5" stroke="rgba(212,168,67,.5)"
+                                    stroke-width="1.5" fill="rgba(212,168,67,.05)" />
+                                <path d="M15 40 L25 25 L35 35 L45 20" stroke="rgba(212,168,67,.6)" stroke-width="1.5"
+                                    fill="none" stroke-dasharray="3,2" />
+                                <circle cx="45" cy="20" r="4" fill="rgba(139,26,26,.5)" />
+                                <text x="45" y="22" text-anchor="middle" fill="rgba(244,228,186,.8)" font-size="5"
+                                    font-weight="bold">X</text>
+                            </svg>
+                            <h4>The Pirate's Code</h4>
+                            <p><span class="hl">Round 1</span> — Submit PPT & Video (FREE)<br><span class="hl">Round
+                                    2</span> — On-Site Prototype Demo (₹400)</p>
+                            <div class="domain-badges">
+                                <span class="domain-badge">Hardware</span>
+                                <span class="domain-badge">Software</span>
+                                <span class="domain-badge">IoT</span>
+                            </div>
+                            <p style="margin-top:1rem;font-size:.85rem;color:var(--text-muted);font-style:italic">"Take
+                                what you can, give nothing back!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ROUNDS ═══ -->
+    <section id="rounds">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>Battle Rounds
+                </span>
+                <h2 class="section-title">Two Rounds to Glory</h2>
+                <p class="section-subtitle">Survive the first tide, conquer the second</p>
+            </div>
+            <div class="rounds-grid">
+                <div class="round-card reveal reveal-delay-1">
+                    <div class="round-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <rect x="10" y="8" width="40" height="44" rx="4" stroke="rgba(212,168,67,.6)"
+                                stroke-width="2" fill="rgba(212,168,67,.05)" />
+                            <line x1="18" y1="18" x2="42" y2="18" stroke="rgba(212,168,67,.4)" stroke-width="1.5" />
+                            <line x1="18" y1="25" x2="38" y2="25" stroke="rgba(212,168,67,.3)" stroke-width="1.5" />
+                            <line x1="18" y1="32" x2="42" y2="32" stroke="rgba(212,168,67,.3)" stroke-width="1.5" />
+                            <line x1="18" y1="39" x2="35" y2="39" stroke="rgba(212,168,67,.2)" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <h3>The First Tide</h3>
+                    <span class="round-type">Online Submission</span>
+                    <p>Submit your project PPT and video. All crews welcome.</p>
+                    <ul class="round-list">
+                        <li><svg viewBox="0 0 16 16" fill="rgba(212,168,67,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Submit detailed PPT</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(212,168,67,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Include video demo</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(212,168,67,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Hardware, Software, IoT</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(212,168,67,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Results: <strong>18th March</strong></li>
+                    </ul>
+                    <div class="round-fee free">✓ FREE</div>
+                </div>
+                <div class="round-card r2 reveal reveal-delay-2">
+                    <div class="round-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <circle cx="30" cy="30" r="25" stroke="rgba(139,26,26,.6)" stroke-width="2"
+                                fill="rgba(139,26,26,.05)" />
+                            <path d="M20 35 L30 20 L40 35" stroke="rgba(212,168,67,.6)" stroke-width="2" fill="none" />
+                            <line x1="30" y1="20" x2="30" y2="45" stroke="rgba(212,168,67,.4)" stroke-width="2" />
+                            <path d="M22 40 Q30 48 38 40" stroke="rgba(92,51,23,.5)" stroke-width="3"
+                                fill="rgba(92,51,23,.2)" />
+                        </svg>
+                    </div>
+                    <h3>The Final Battle</h3>
+                    <span class="round-type">Offline · On-Site · 19th March</span>
+                    <p>Present your working prototype live to the judges.</p>
+                    <ul class="round-list">
+                        <li><svg viewBox="0 0 16 16" fill="rgba(139,26,26,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>On-site presentation</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(139,26,26,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Full prototype expected</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(139,26,26,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Half-built also admired</li>
+                        <li><svg viewBox="0 0 16 16" fill="rgba(139,26,26,.7)">
+                                <path
+                                    d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.3l-4 4a.7.7 0 01-1 0l-2-2a.7.7 0 011-1L7 8.8l3.5-3.5a.7.7 0 011 1z" />
+                            </svg>Results + Prizes <strong>same day</strong></li>
+                    </ul>
+                    <div class="round-fee paid">₹400 for Shortlisted</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ DOMAINS ═══ -->
+    <section id="domains">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>Territories
+                </span>
+                <h2 class="section-title">Choose Your Domain</h2>
+                <p class="section-subtitle">Hardware, Software, or IoT — all welcome</p>
+            </div>
+            <div class="domains-grid">
+                <div class="domain-card reveal reveal-delay-1">
+                    <div class="domain-card-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="12" width="32" height="24" rx="3" stroke="rgba(212,168,67,.7)"
+                                stroke-width="2" />
+                            <circle cx="24" cy="24" r="6" stroke="rgba(212,168,67,.5)" stroke-width="1.5" />
+                            <line x1="24" y1="18" x2="24" y2="12" stroke="rgba(212,168,67,.4)" stroke-width="1.5" />
+                            <line x1="18" y1="24" x2="8" y2="24" stroke="rgba(212,168,67,.4)" stroke-width="1.5" />
+                            <line x1="30" y1="24" x2="40" y2="24" stroke="rgba(212,168,67,.4)" stroke-width="1.5" />
+                            <line x1="24" y1="30" x2="24" y2="36" stroke="rgba(212,168,67,.4)" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <h3>Hardware</h3>
+                    <p>Physical prototypes, circuits, robotics, mechanical systems.</p>
+                    <div class="domain-tags"><span class="domain-tag">Robotics</span><span
+                            class="domain-tag">Embedded</span><span class="domain-tag">Circuits</span></div>
+                </div>
+                <div class="domain-card reveal reveal-delay-2">
+                    <div class="domain-card-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="6" y="6" width="36" height="28" rx="3" stroke="rgba(26,82,118,.8)"
+                                stroke-width="2" />
+                            <rect x="16" y="34" width="16" height="8" rx="2" stroke="rgba(26,82,118,.5)"
+                                stroke-width="1.5" />
+                            <text x="24" y="24" text-anchor="middle" fill="rgba(26,82,118,.6)" font-size="10"
+                                font-family="monospace">&lt;/&gt;</text>
+                        </svg>
+                    </div>
+                    <h3>Software</h3>
+                    <p>Web apps, mobile apps, AI/ML models, algorithms.</p>
+                    <div class="domain-tags"><span class="domain-tag">Web/Mobile</span><span
+                            class="domain-tag">AI/ML</span><span class="domain-tag">Automation</span></div>
+                </div>
+                <div class="domain-card reveal reveal-delay-3">
+                    <div class="domain-card-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="18" stroke="rgba(139,26,26,.6)" stroke-width="1.5"
+                                stroke-dasharray="4,3" />
+                            <circle cx="24" cy="24" r="6" fill="rgba(139,26,26,.15)" stroke="rgba(139,26,26,.5)"
+                                stroke-width="1.5" />
+                            <circle cx="12" cy="14" r="3" stroke="rgba(212,168,67,.5)" stroke-width="1" />
+                            <circle cx="36" cy="16" r="3" stroke="rgba(26,82,118,.5)" stroke-width="1" />
+                            <circle cx="14" cy="36" r="3" stroke="rgba(46,204,113,.5)" stroke-width="1" />
+                            <circle cx="36" cy="34" r="3" stroke="rgba(212,168,67,.5)" stroke-width="1" />
+                        </svg>
+                    </div>
+                    <h3>IoT & Hybrid</h3>
+                    <p>Smart systems, connected devices — best of both worlds.</p>
+                    <div class="domain-tags"><span class="domain-tag">IoT</span><span class="domain-tag">Smart
+                            Systems</span><span class="domain-tag">Hybrid</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ RULES ═══ -->
+    <section id="rules">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>The Pirate's Code
+                </span>
+                <h2 class="section-title">Rules & Guidelines</h2>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card reveal reveal-delay-1">
+                    <div class="rule-header">
+                        <div class="rule-num">I</div>
+                        <h3>Crew Formation</h3>
+                    </div>
+                    <ul>
+                        <li>Teams can have any reasonable number</li>
+                        <li>All must be enrolled students</li>
+                        <li>Cross-college crews allowed</li>
+                    </ul>
+                </div>
+                <div class="rule-card reveal reveal-delay-2">
+                    <div class="rule-header">
+                        <div class="rule-num">II</div>
+                        <h3>Round 1 — Online</h3>
+                    </div>
+                    <ul>
+                        <li>Submit PPT + Video demo</li>
+                        <li>No registration fee</li>
+                        <li>Deadline: 17th March</li>
+                    </ul>
+                </div>
+                <div class="rule-card reveal reveal-delay-3">
+                    <div class="rule-header">
+                        <div class="rule-num">III</div>
+                        <h3>Round 2 — Offline</h3>
+                    </div>
+                    <ul>
+                        <li>Shortlisted crews pay ₹400</li>
+                        <li>On-site working prototype</li>
+                        <li>Half-built also admired</li>
+                    </ul>
+                </div>
+                <div class="rule-card reveal reveal-delay-4">
+                    <div class="rule-header">
+                        <div class="rule-num">IV</div>
+                        <h3>Project Types</h3>
+                    </div>
+                    <ul>
+                        <li>Hardware projects welcome</li>
+                        <li>Software projects welcome</li>
+                        <li>IoT / Hybrid — any combo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <section id="timeline">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>Navigation Chart
+                </span>
+                <h2 class="section-title">Event Timeline</h2>
+            </div>
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">⚓ 28th February</div>
+                        <h3>Registrations Open</h3>
+                        <p>Register your crew. No fee required.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">📜 28 Feb — 17 Mar</div>
+                        <h3>Round 1: PPT & Video</h3>
+                        <p>Submit your PPT and video. All domains accepted.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">⏳ 17th March</div>
+                        <h3>Submission Deadline</h3>
+                        <p>Last call! No late submissions.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">🏴‍☠️ 18th March</div>
+                        <h3>Round 1 Results</h3>
+                        <p>Shortlisted crews announced. Pay ₹400.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">⚔️ 19th March</div>
+                        <h3>Grand Finale + Results</h3>
+                        <p>On-site presentation. Results, certificates & prizes same day!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRIZES ═══ -->
+    <section id="prizes">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M16 3h-8l-2 4h12z" />
+                    </svg>The Treasure
+                </span>
+                <h2 class="section-title">What Awaits the Victors</h2>
+            </div>
+            <div class="prize-pool-banner reveal">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <rect x="15" y="30" width="50" height="35" rx="5" fill="rgba(212,168,67,.1)"
+                        stroke="rgba(212,168,67,.6)" stroke-width="2" />
+                    <rect x="10" y="25" width="60" height="10" rx="3" fill="rgba(212,168,67,.15)"
+                        stroke="rgba(212,168,67,.5)" stroke-width="1.5" />
+                    <circle cx="40" cy="47" r="8" fill="rgba(212,168,67,.15)" stroke="rgba(212,168,67,.5)"
+                        stroke-width="1.5" />
+                    <text x="40" y="51" text-anchor="middle" fill="rgba(212,168,67,.8)" font-size="10"
+                        font-weight="bold">₹</text>
+                </svg>
+                <h3>Total Prize Pool</h3>
+                <div class="pool-amount">₹50,000</div>
+                <p class="pool-note">+ Certificates for all • And much more!</p>
+            </div>
+            <div class="prizes-grid">
+                <div class="prize-card reveal reveal-delay-1">
+                    <div class="prize-card-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <circle cx="30" cy="25" r="15" stroke="rgba(192,192,192,.6)" stroke-width="2" />
+                            <text x="30" y="30" text-anchor="middle" fill="rgba(192,192,192,.8)" font-size="14"
+                                font-weight="bold">2</text>
+                        </svg>
+                    </div>
+                    <div class="prize-position">Second Mate</div>
+                    <div class="prize-rank">2nd Place</div>
+                    <ul class="prize-perks">
+                        <li>Cash Prize</li>
+                        <li>Certificate</li>
+                    </ul>
+                </div>
+                <div class="prize-card featured reveal reveal-delay-2">
+                    <div class="prize-card-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <circle cx="30" cy="22" r="16" stroke="rgba(212,168,67,.7)" stroke-width="2.5" />
+                            <text x="30" y="27" text-anchor="middle" fill="rgba(212,168,67,.9)" font-size="16"
+                                font-weight="900">1</text>
+                            <rect x="18" y="42" width="24" height="10" rx="3" stroke="rgba(212,168,67,.5)"
+                                stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <div class="prize-position">Captain of the Seas</div>
+                    <div class="prize-rank">1st Place</div>
+                    <ul class="prize-perks">
+                        <li>Grand Cash Prize</li>
+                        <li>Champion Trophy</li>
+                        <li>Winner Certificate</li>
+                    </ul>
+                </div>
+                <div class="prize-card reveal reveal-delay-3">
+                    <div class="prize-card-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <circle cx="30" cy="25" r="15" stroke="rgba(205,127,50,.6)" stroke-width="2" />
+                            <text x="30" y="30" text-anchor="middle" fill="rgba(205,127,50,.8)" font-size="14"
+                                font-weight="bold">3</text>
+                        </svg>
+                    </div>
+                    <div class="prize-position">Third Mate</div>
+                    <div class="prize-rank">3rd Place</div>
+                    <ul class="prize-perks">
+                        <li>Cash Prize</li>
+                        <li>Certificate</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bonus-grid">
+                <div class="bonus-card reveal reveal-delay-1">
+                    <h4>📜 Certificates</h4>
+                    <p>All participants</p>
+                </div>
+                <div class="bonus-card reveal reveal-delay-2">
+                    <h4>🏴‍☠️ & More</h4>
+                    <p>Surprise treasures</p>
+                </div>
+                <div class="bonus-card reveal reveal-delay-3">
+                    <h4>⚔️ Experience</h4>
+                    <p>Real project skills</p>
+                </div>
+                <div class="bonus-card reveal reveal-delay-4">
+                    <h4>🌊 Networking</h4>
+                    <p>Meet innovators</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ JUDGING ═══ -->
+    <section id="judging">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v18m-6-6l6 6 6-6" />
+                    </svg>The Tribunal
+                </span>
+                <h2 class="section-title">Judging Criteria</h2>
+            </div>
+            <div class="judging-grid">
+                <div class="criteria-list reveal">
+                    <div>
+                        <div class="criteria-header">
+                            <h4>Innovation & Originality</h4><span class="criteria-pct">30%</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-fill f1" data-width="30"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="criteria-header">
+                            <h4>Technical Execution</h4><span class="criteria-pct">25%</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-fill f2" data-width="25"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="criteria-header">
+                            <h4>Working Prototype</h4><span class="criteria-pct">25%</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-fill f3" data-width="25"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="criteria-header">
+                            <h4>Presentation</h4><span class="criteria-pct">10%</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-fill f4" data-width="10"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="criteria-header">
+                            <h4>Real-World Impact</h4><span class="criteria-pct">10%</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-fill f5" data-width="10"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="judging-info reveal reveal-delay-2">
+                    <h3>The Council of Captains</h3>
+                    <p>Industry professionals and academic experts evaluate on innovation, technical depth, working
+                        functionality, and real-world impact. Every detail matters — from your code to your
+                        presentation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section id="faq">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>Parley
+                </span>
+                <h2 class="section-title">Questions?</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>What is Projectium?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">A Pirates of the Caribbean themed 2-round project competition.
+                            Round 1: online (PPT + Video). Round 2: on-site prototype demo. Hardware, software, and IoT
+                            accepted.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>Is there a registration fee?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Round 1 is completely FREE. Only shortlisted teams pay ₹400 for
+                            Round 2.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>What project types are accepted?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Hardware, Software, IoT, and hybrid projects. No domain
+                            restrictions — build whatever inspires you.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>Does my prototype need to be fully working?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Full working prototypes score higher. Half-built prototypes
+                            showing potential are also admired and considered.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>Important dates?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner"><strong>28 Feb</strong> — Open · <strong>17 Mar</strong> —
+                            Deadline · <strong>18 Mar</strong> — Results · <strong>19 Mar</strong> — Finale + Prizes
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                        <h4>Certificates for all?</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes! All participants receive certificates. Winners get additional
+                            prizes. Everything awarded on 19th March.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>Signal Flare
+                </span>
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card reveal reveal-delay-1">
+                    <h4>📧 Send a Scroll</h4>
+                    <p><a href="mailto:projectium@college.edu">projectium@college.edu</a></p>
+                </div>
+                <div class="contact-card reveal reveal-delay-2">
+                    <h4>📞 Signal the Ship</h4>
+                    <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                </div>
+                <div class="contact-card reveal reveal-delay-3">
+                    <h4>📍 The Port</h4>
+                    <p>Your College Name,<br>City, State</p>
+                </div>
+            </div>
+            <div class="social-links reveal">
+                <a href="#" class="social-link" aria-label="Instagram">📸</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="final-cta">
+        <div class="final-cta-content reveal">
+            <h2>⚓ Ready to Set Sail?</h2>
+            <p class="quote">"The problem is not the problem. The problem is your attitude about the problem."</p>
+            <p>Don't watch from the shore. Board the ship. Build your project. Claim the treasure. Registrations open
+                28th February!</p>
+            <a href="#" class="cta-btn">⚓ Register Your Crew</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">⚓ PROJECTIUM 2025</div>
+            <div class="footer-text">© 2025 Projectium — The Black Pearl Edition</div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#rounds">Rounds</a>
+                <a href="#rules">Code</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ═══ PARTICLES ═══
+        (function () {
+            const c = document.getElementById('particles-canvas'), x = c.getContext('2d');
+            let p = [], m = { x: null, y: null };
+            function r() { c.width = innerWidth; c.height = innerHeight } r();
+            addEventListener('resize', r);
+            addEventListener('mousemove', e => { m.x = e.clientX; m.y = e.clientY });
+            class P {
+                constructor() { this.reset() }
+                reset() {
+                    this.x = Math.random() * c.width; this.y = Math.random() * c.height;
+                    this.s = Math.random() * 2 + .4; this.vx = (Math.random() - .5) * .3;
+                    this.vy = (Math.random() - .5) * .2; this.o = Math.random() * .35 + .05;
+                    this.c = ['212,168,67', '26,82,118', '46,134,193', '139,26,26', '244,228,186'][~~(Math.random() * 5)];
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    if (m.x) { const a = m.x - this.x, b = m.y - this.y, d = Math.hypot(a, b); if (d < 120) { this.x -= a * .006; this.y -= b * .006 } }
+                    if (this.x < 0 || this.x > c.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > c.height) this.vy *= -1;
+                }
+                draw() { x.beginPath(); x.arc(this.x, this.y, this.s, 0, Math.PI * 2); x.fillStyle = `rgba(${this.c},${this.o})`; x.fill() }
+            }
+            const n = Math.min(55, ~~(innerWidth / 20));
+            for (let i = 0; i < n; i++) p.push(new P);
+            function cn() { for (let a = 0; a < p.length; a++) for (let b = a + 1; b < p.length; b++) { const dx = p[a].x - p[b].x, dy = p[a].y - p[b].y, d = Math.hypot(dx, dy); if (d < 110) { x.beginPath(); x.strokeStyle = `rgba(212,168,67,${.04 * (1 - d / 110)})`; x.lineWidth = .5; x.moveTo(p[a].x, p[a].y); x.lineTo(p[b].x, p[b].y); x.stroke() } } }
+            !function a() { x.clearRect(0, 0, c.width, c.height); p.forEach(q => { q.update(); q.draw() }); cn(); requestAnimationFrame(a) }()
+        })();
+
+        // ═══ SCROLL SHIP ═══
+        const ss = document.getElementById('scrollShip');
+        if (innerWidth > 768) !function u() {
+            const p = scrollY / (document.body.scrollHeight - innerHeight),
+                y = 60 + p * (innerHeight - 140),
+                r = Math.sin(Date.now() / 800) * 4,
+                a = Math.sin(Date.now() / 1200) * 3;
+            ss.style.cssText = `left:25px;top:${y + r}px;transform:rotate(${a}deg);opacity:${.2 + p * .15}`;
+            requestAnimationFrame(u)
+        }();
+
+        // ═══ NAVBAR SCROLL ═══
+        addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+
+        // ═══ MOBILE NAV ═══
+        const mt = document.getElementById('mobileToggle'), nl = document.getElementById('navLinks'), no = document.getElementById('navOverlay');
+        mt.onclick = () => { mt.classList.toggle('active'); nl.classList.toggle('active'); no.classList.toggle('active') };
+        no.onclick = () => { mt.classList.remove('active'); nl.classList.remove('active'); no.classList.remove('active') };
+        nl.querySelectorAll('a').forEach(a => a.onclick = () => { mt.classList.remove('active'); nl.classList.remove('active'); no.classList.remove('active') });
+
+        // ═══ COUNTDOWN ═══
+        !function () {
+            const t = new Date('2025-03-17T23:59:59').getTime();
+            function k() {
+                const d = t - Date.now();
+                if (d <= 0) return ['days', 'hours', 'minutes', 'seconds'].forEach(i => document.getElementById(i).textContent = '00');
+                document.getElementById('days').textContent = String(~~(d / 864e5)).padStart(2, '0');
+                document.getElementById('hours').textContent = String(~~(d % 864e5 / 36e5)).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(~~(d % 36e5 / 6e4)).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(~~(d % 6e4 / 1e3)).padStart(2, '0');
+            } k(); setInterval(k, 1e3)
+        }();
+
+        // ═══ REVEAL ON SCROLL ═══
+        const ro = new IntersectionObserver(e => e.forEach(t => { if (t.isIntersecting) t.target.classList.add('active') }), { threshold: .08, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+        // ═══ CRITERIA BARS ═══
+        const co = new IntersectionObserver(e => e.forEach(t => {
+            if (t.isIntersecting) t.target.querySelectorAll('.criteria-fill').forEach(f => {
+                setTimeout(() => f.style.width = (f.dataset.width / 30 * 100) + '%', 400)
+            })
+        }), { threshold: .3 });
+        const cl = document.querySelector('.criteria-list'); if (cl) co.observe(cl);
+
+        // ═══ FAQ ═══
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.onclick = () => {
+                const i = q.parentElement, a = i.querySelector('.faq-answer'), v = i.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(f => { f.classList.remove('active'); f.querySelector('.faq-answer').style.maxHeight = '0' });
+                if (!v) { i.classList.add('active'); a.style.maxHeight = a.scrollHeight + 'px'; q.setAttribute('aria-expanded', 'true') }
+            };
+            q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); q.click() } });
+        });
+
+        // ═══ SMOOTH SCROLL ═══
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = function (e) {
+            e.preventDefault();
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) scrollTo({ top: t.offsetTop - 65, behavior: 'smooth' })
+        });
+
+        // ═══ ACTIVE NAV LINK ═══
+        const secs = document.querySelectorAll('section[id]'), navAs = document.querySelectorAll('.nav-links a[href^="#"]');
+        addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (scrollY >= s.offsetTop - 130) cur = s.id });
+            navAs.forEach(a => { a.classList.toggle('active-link', a.getAttribute('href') === '#' + cur) })
+        });
+    </script>
+</body>
+
+</html>
